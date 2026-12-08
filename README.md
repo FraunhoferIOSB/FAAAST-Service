@@ -37,23 +37,23 @@ The features of FA³ST Service include
 ### Download pre-compiled JAR
 
 <!--start:download-release-->
-[Download latest RELEASE version (1.3.0)](https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/service/starter/1.3.0/starter-1.3.0.jar)<!--end:download-release-->
+[Download latest RELEASE version (2.0.0)](https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/service/starter/2.0.0/starter-2.0.0.jar)<!--end:download-release-->
 
 <!--start:download-snapshot-->
-[Download latest SNAPSHOT version (1.4.0-SNAPSHOT)](https://purl.archive.org/faaast/service/snapshot/latest)<!--end:download-snapshot-->
+<!--end:download-snapshot-->
 
 ### As Maven Dependency
 ```xml
 <dependency>
 	<groupId>de.fraunhofer.iosb.ilt.faaast.service</groupId>
 	<artifactId>starter</artifactId>
-	<version>1.3.0</version>
+	<version>2.0.0</version>
 </dependency>
 ```
 
 ### As Gradle Dependency
 ```groovy
-implementation 'de.fraunhofer.iosb.ilt.faaast.service:starter:1.3.0'
+implementation 'de.fraunhofer.iosb.ilt.faaast.service:starter:2.0.0'
 ```
 
 ### Building from Source
@@ -69,7 +69,7 @@ mvn clean install
 FA³ST docker images are hosted on <https://hub.docker.com/u/fraunhoferiosb>
 
 ```sh
-docker run -v /path/to/your/model.aasx:/app/model.aasx fraunhoferiosb/faaast-service:1.3.0
+docker run -v /path/to/your/model.aasx:/app/model.aasx fraunhoferiosb/faaast-service:2.0.0
 ```
 
 ### As Kubernetes Deployment (Helm Chart)
@@ -84,7 +84,7 @@ In your parent chart, add FA³ST:
 
 ```yml
 - name: faaast-service
-version: 1.3.0
+version: 2.0.0
 repository: "https://fraunhoferiosb.github.io/helm-charts/"
 ```
 
