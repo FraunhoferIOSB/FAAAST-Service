@@ -1,4 +1,6 @@
 # Release Notes
+<!--start:changelog-header-->
+## 2.1.0-SNAPSHOT (current development version)<!--end:changelog-header-->
 ## 2.0.0
 
 **New Features & Major Changes**
