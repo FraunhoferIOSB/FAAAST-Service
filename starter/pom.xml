@@ -111,11 +111,6 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>persistence-mongo</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>${project.groupId}</groupId>
             <artifactId>submodeltemplate-asset-interfaces-mapping-configuration</artifactId>
             <version>${project.version}</version>
         </dependency>
