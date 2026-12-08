@@ -40,7 +40,7 @@ The features of FA³ST Service include
 [Download latest RELEASE version (2.0.0)](https://repo1.maven.org/maven2/de/fraunhofer/iosb/ilt/faaast/service/starter/2.0.0/starter-2.0.0.jar)<!--end:download-release-->
 
 <!--start:download-snapshot-->
-<!--end:download-snapshot-->
+[Download latest SNAPSHOT version (2.1.0-SNAPSHOT)](https://purl.archive.org/faaast/service/snapshot/latest)<!--end:download-snapshot-->
 
 ### As Maven Dependency
 ```xml
