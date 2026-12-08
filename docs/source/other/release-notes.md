@@ -1,6 +1,14 @@
 # Release Notes
 <!--start:changelog-header-->
-## 1.4.0-SNAPSHOT (current development version)<!--end:changelog-header-->
+## 2.1.0-SNAPSHOT (current development version)<!--end:changelog-header-->
+
+**New Features & Major Changes**
+
+**Internal changes & bugfixes**
+- General
+	- It is now possible to write config values via environment variables that were previously unassigned 
+
+## 2.0.0
 
 **New Features & Major Changes**
 - General

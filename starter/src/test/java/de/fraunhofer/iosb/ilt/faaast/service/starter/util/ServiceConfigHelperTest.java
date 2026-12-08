@@ -37,6 +37,7 @@ public class ServiceConfigHelperTest {
                 .core(new CoreConfig.Builder().requestHandlerThreadPoolSize(2).build())
                 .endpoints(List.of(new HttpEndpointConfig.Builder()
                         .port(443)
+                                .subprotocol("dsp")
                         .build()))
                 .persistence(new PersistenceInMemoryConfig())
                 .fileStorage(new FileStorageInMemoryConfig())
@@ -46,7 +47,7 @@ public class ServiceConfigHelperTest {
 
 
     @Test
-    public void testWithProperties() throws IOException, Exception {
+    public void testWithProperties() throws Exception {
         ServiceConfig input = new ServiceConfig.Builder()
                 .core(new CoreConfig.Builder()
                         .requestHandlerThreadPoolSize(3)
@@ -76,6 +77,11 @@ public class ServiceConfigHelperTest {
                         ConfigOverride.builder()
                                 .originalKey(ParameterConstants.ENDPOINT_0_PORT)
                                 .value("443")
+                                .source(ConfigOverrideSource.ENV)
+                                .build(),
+                        ConfigOverride.builder()
+                                .originalKey(ParameterConstants.ENDPOINT_0_SUBPROTOCOL)
+                                .value("dsp")
                                 .source(ConfigOverrideSource.ENV)
                                 .build()));
         Assert.assertEquals(expected, actual);
