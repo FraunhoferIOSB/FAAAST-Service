@@ -18,12 +18,21 @@ jobs:
         GPG_SECRET_KEYS: ${{ secrets.GPG_SECRET_KEYS }}
         GPG_OWNERTRUST: ${{ secrets.GPG_OWNERTRUST }}
       run: |
-        mkdir -m 700 ~/.gnupg/
-        echo 'use-agent' > ~/.gnupg/gpg.conf
-        echo 'pinentry-mode loopback' >> ~/.gnupg/gpg.conf
-        echo 'allow-loopback-pinentry' > ~/.gnupg/gpg-agent.conf
-        echo $GPG_SECRET_KEYS | base64 --decode | $GPG_EXECUTABLE  --yes --batch --import
-        echo $GPG_OWNERTRUST | base64 --decode | $GPG_EXECUTABLE  --yes --batch --import-ownertrust
+        set -euo pipefail
+
+        mkdir -p -m 700 "$HOME/.gnupg"
+
+        printf '%s\n' 'use-agent' > "$HOME/.gnupg/gpg.conf"
+        printf '%s\n' 'pinentry-mode loopback' >> "$HOME/.gnupg/gpg.conf"
+        printf '%s\n' 'allow-loopback-pinentry' > "$HOME/.gnupg/gpg-agent.conf"
+
+        printf '%s' "$GPG_SECRET_KEYS" |
+          base64 --decode |
+          "$GPG_EXECUTABLE" --yes --batch --import
+
+        printf '%s' "$GPG_OWNERTRUST" |
+          base64 --decode |
+          "$GPG_EXECUTABLE" --yes --batch --import-ownertrust
 
     - name: Checkout Source
       uses: actions/checkout@v7

@@ -19,7 +19,7 @@
 	- Added new core config properties `operationTimeout` to set a global timeout for executing AAS operations
 	- Removed support for RDF and JSON-LD format
 - Persistence
-	- MongoDB is now deprecated and will be removed in v2.0.
+	- Removed deprecated MongoDB.
 - Asset Connection
 	- Modbus TCP asset connection added
 	- Synchronization with asset now happens asynchronously in multiple threads. This can be configured via new config properties `assetConnectionReadMaxThreadPoolSize`, `assetConnectionWriteMaxThreadPoolSize`, and `assetConnectionReadTimeout`.
@@ -41,6 +41,8 @@
         - Consolidated temporarily introduced `CoreConfig.callbackAddress` into `HttpEndpointConfig.hostname`. If `MessageBusCloudEvents` is used in combination with multiple `HttpEndpoints`, one of them will be chosen to fill a `CloudEvent`'s `source` URI. The implementation will prefer non-local hostnames (i.e. **not** `localhost`/`127.0.0.1`).
         - Added configurability for registry synchronization's `subprotocol*` values (`Descriptor.Endpoint.ProtocolInformation.subprotocol*`). in `subprotocolBody`, `${id}` is substituted with the identifiable's identifier and `${id|hash}` with the sha256-hash value of it. Configurable in `HttpEndpointConfig`
         - Added DPP endpoints ReadDPPById, ReadDPPByProductId, ReadDPPIdsByIds, DPP serialization (compressed mode)
+	- OPC UA
+        - Updated OPC UA Endpoint to new OPC UA Companion Specification OPC 30271 (OPC UA for AAS Generic Mapping)
 - SMT Processor
 	- Updated processor for SMT Asset Interfaces Description (AID) to support AID version 1.1 including OPC UA binding.
 
@@ -55,6 +57,8 @@
 	- Removed duplicate requests that have not been mapped to any API (`GetAssetAdministrationShellByIdRequest`, `PutAssetAdministrationShellById`, `GetSubmodelByIdRequest`, `PatchSubmodelByIdRequest`, `PutSubmodelByIdRequest`)
 	- Update `ServiceContext` interface to now allow access to persistence, file storage, and asset connection manager
     - Allow more flexibility in license header: Owners registered in CONTRIBUTORS.txt may add their Copyright statement to source files
+	- Major version upgrades of AAS4J (version 3.0) and Jackson (version 3.1)
+	- Replaced dependency json-patch with opentmf-json-patch
 - Asset Connection
 	- Fixed bug that reading a SubmodelElement container, like a `SubmodelElementCollection`, didn't trigger the asset connection value providers of underlying elements recursively.
 	- Fixed asset connection JSON serialization not including blob values in serialization
