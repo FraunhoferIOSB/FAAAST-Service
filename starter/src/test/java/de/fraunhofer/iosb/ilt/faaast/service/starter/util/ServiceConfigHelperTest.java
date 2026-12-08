@@ -24,7 +24,6 @@ import de.fraunhofer.iosb.ilt.faaast.service.messagebus.internal.MessageBusInter
 import de.fraunhofer.iosb.ilt.faaast.service.persistence.memory.PersistenceInMemoryConfig;
 import de.fraunhofer.iosb.ilt.faaast.service.starter.model.ConfigOverride;
 import de.fraunhofer.iosb.ilt.faaast.service.starter.model.ConfigOverrideSource;
-import java.io.IOException;
 import java.util.List;
 import org.junit.Assert;
 import org.junit.Test;
@@ -37,7 +36,7 @@ public class ServiceConfigHelperTest {
                 .core(new CoreConfig.Builder().requestHandlerThreadPoolSize(2).build())
                 .endpoints(List.of(new HttpEndpointConfig.Builder()
                         .port(443)
-                                .subprotocol("dsp")
+                        .subprotocol("dsp")
                         .build()))
                 .persistence(new PersistenceInMemoryConfig())
                 .fileStorage(new FileStorageInMemoryConfig())
