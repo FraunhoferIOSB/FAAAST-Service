@@ -156,7 +156,14 @@ public class ServiceConfigHelper {
         properties.forEach(x -> {
             String jsonPath = String.format("$.%s", x.getUpdatedKey());
             try {
-                document.set(jsonPath, x.getValue());
+                int lastDot = jsonPath.lastIndexOf('.');
+                if (lastDot < 0) {
+                    throw new JsonPathException("Override path must identify a property");
+                }
+
+                String parentPath = jsonPath.substring(0, lastDot);
+                String property = jsonPath.substring(lastDot + 1);
+                document.put(parentPath, property, x.getValue());
             }
             catch (JsonPathException e) {
                 throw new JsonPathException(String.format("updating property failed (key: %s, value: %s)", x.getUpdatedKey(), x.getValue()), e);
