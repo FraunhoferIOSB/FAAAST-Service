@@ -19,6 +19,7 @@ public class ParameterConstants {
     public static final String REQUEST_HANDLER_THREAD_POOL_SIZE = "core.requestHandlerThreadPoolSize";
     public static final String ENDPOINT_0_CLASS = "endpoints[0].@class";
     public static final String ENDPOINT_0_PORT = "endpoints[0].port";
+    public static final String ENDPOINT_0_SUBPROTOCOL = "endpoints[0].subprotocol";
 
     public static final String MESSAGEBUS_NO_UNDERSCORE_BEFORE = "messageBus_ab";
     public static final String MESSAGEBUS_NO_UNDERSCORE_AFTER = "messageBus.ab";
