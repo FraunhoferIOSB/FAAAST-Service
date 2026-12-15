@@ -51,6 +51,7 @@ public class ElementValueMapper {
         if (mappers == null) {
             ScanResult scanResult = new ClassGraph()
                     .enableClassInfo()
+                    .enableClasspath()
                     .acceptPackages(DataValueMapper.class.getPackageName())
                     .scan();
             mappers = de.fraunhofer.iosb.ilt.faaast.service.util.ReflectionHelper.loadClasses(
@@ -117,8 +118,7 @@ public class ElementValueMapper {
      * @return a value representation of the submodel element
      * @throws IllegalArgumentException if submodelElement is null
      * @throws ValueMappingException is no mapper for type of submodelElement
-     *             can be found
-     * @throws ValueMappingException if mapping fails
+     *             can be found or mapping fails
      */
     public static <I extends SubmodelElement, O extends ElementValue> O toValue(I submodelElement, Class<O> type) throws ValueMappingException {
         init();
