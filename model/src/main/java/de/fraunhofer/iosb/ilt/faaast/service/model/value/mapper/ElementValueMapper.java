@@ -51,7 +51,7 @@ public class ElementValueMapper {
         if (mappers == null) {
             ScanResult scanResult = new ClassGraph()
                     .enableClassInfo()
-                    .enableClasspath()
+                    .enableClassLoaders(ElementValueMapper.class.getClassLoader())
                     .acceptPackages(DataValueMapper.class.getPackageName())
                     .scan();
             mappers = de.fraunhofer.iosb.ilt.faaast.service.util.ReflectionHelper.loadClasses(

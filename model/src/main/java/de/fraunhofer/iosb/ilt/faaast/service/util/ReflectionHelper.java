@@ -72,6 +72,7 @@ public class ReflectionHelper {
     static {
         ENUMS = loadClasses(new ClassGraph()
                 .enableClassInfo()
+                .enableClassLoaders(ReflectionHelper.class.getClassLoader())
                 .acceptPackages(MODEL_PACKAGE_NAME)
                 .scan()
                 .getAllEnums(), Enum.class)
