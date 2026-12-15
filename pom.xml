@@ -65,7 +65,7 @@
         <url>https://github.com/FraunhoferIOSB/FAAAST-Service/issues</url>
     </issueManagement>
     <properties>
-        <aas4j.version>3.0.1</aas4j.version>
+        <aas4j.version>3.0.2</aas4j.version>
         <awaitility.version>4.4.0</awaitility.version>
         <bouncycastle.version>1.87</bouncycastle.version>
         <checkstyle.version>14.5.0</checkstyle.version>
