@@ -139,7 +139,7 @@ public class MessageBusMqtt implements MessageBus<MessageBusMqttConfig> {
 
     private List<Class<EventMessage>> determineEvents(Class<? extends EventMessage> messageType) {
         try (ScanResult scanResult = new ClassGraph().acceptPackages("de.fraunhofer.iosb.ilt.faaast.service.model.messagebus.event")
-                .enableClassInfo().scan()) {
+                .enableClassInfo().enableClassLoaders(MessageBusMqtt.class.getClassLoader()).scan()) {
             if (Modifier.isAbstract(messageType.getModifiers())) {
                 return ReflectionHelper.loadClasses(scanResult
                         .getAllSubclasses(messageType.getName())
