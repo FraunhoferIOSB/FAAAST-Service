@@ -46,7 +46,7 @@ import org.eclipse.milo.opcua.sdk.server.identity.X509IdentityValidator;
 import org.eclipse.milo.opcua.sdk.server.util.HostnameUtil;
 import org.eclipse.milo.opcua.stack.core.StatusCodes;
 import org.eclipse.milo.opcua.stack.core.UaRuntimeException;
-import org.eclipse.milo.opcua.stack.core.security.DefaultApplicationGroup;
+import org.eclipse.milo.opcua.stack.core.security.DefaultCertificateGroup;
 import org.eclipse.milo.opcua.stack.core.security.DefaultCertificateManager;
 import org.eclipse.milo.opcua.stack.core.security.DefaultServerCertificateValidator;
 import org.eclipse.milo.opcua.stack.core.security.FileBasedTrustListManager;
@@ -185,10 +185,11 @@ public class EmbeddedOpcUaServer {
         var trustListManager = FileBasedTrustListManager.createAndInitialize(SecurityPathHelper.pki(config.getSecurityBaseDir()));
         var certificateStore = new MemoryCertificateStore();
         var certificateValidator = new DefaultServerCertificateValidator(trustListManager, certificateQuarantine);
-        var defaultGroup = DefaultApplicationGroup.createAndInitialize(
-                trustListManager, certificateStore, certificateFactory, certificateValidator);
+        var defaultGroup = new DefaultCertificateGroup(
+                trustListManager, certificateStore, certificateQuarantine, certificateValidator);
+        certificateFactory.createMissingCertificates(defaultGroup);
 
-        var certificateManager = new DefaultCertificateManager(certificateQuarantine, defaultGroup);
+        var certificateManager = new DefaultCertificateManager(defaultGroup);
 
         // The configured application URI must match the one in the certificate(s)
         String applicationUri = CertificateUtil

@@ -195,25 +195,20 @@ public class OpcUaHelper {
     private static IdentityProvider getIdentityProvider(OpcUaAssetConnectionConfig config) throws ConfigurationInitializationException {
         IdentityProvider retval;
         switch (config.getUserTokenType()) {
-            case Certificate:
-                retval = getIdentityProviderCertificate(config);
-                break;
+            case Certificate -> retval = getIdentityProviderCertificate(config);
 
-            case UserName:
+            case UserName -> {
                 if (!StringHelper.isBlank(config.getUsername())) {
                     retval = new UsernameProvider(config.getUsername(), config.getPassword());
                 }
                 else {
                     throw new ConfigurationInitializationException("no user name specified!");
                 }
-                break;
+            }
 
-            case Anonymous:
-                retval = AnonymousProvider.INSTANCE;
-                break;
+            case Anonymous -> retval = AnonymousProvider.INSTANCE;
 
-            default:
-                throw new ConfigurationInitializationException(String.format("UserTokenType %s not supported", config.getUserTokenType().toString()));
+            default -> throw new ConfigurationInitializationException(String.format("UserTokenType %s not supported", config.getUserTokenType().toString()));
         }
 
         return retval;
@@ -443,9 +438,10 @@ public class OpcUaHelper {
                             .setIdentityProvider(identityProvider)
                             .setRequestTimeout(uint(config.getRequestTimeout()))
                             //.setAcknowledgeTimeout(uint(config.getAcknowledgeTimeout()))
-                            .setKeyPair(applicationCertificate.getKeyPair())
-                            .setCertificate(applicationCertificate.getCertificate())
-                            .setCertificateChain(applicationCertificate.getCertificateChain())
+                            .setCertificateIdentity(applicationCertificate.getKeyPair(), applicationCertificate.getCertificateChain())
+                            //.setKeyPair(applicationCertificate.getKeyPair())
+                            //.setCertificate(applicationCertificate.getCertificate())
+                            //.setCertificateChain(applicationCertificate.getCertificateChain())
                             .setCertificateValidator(certificateValidator)
                             .build());
         }
@@ -459,12 +455,12 @@ public class OpcUaHelper {
         try {
             client.connect();
         }
+        catch (UaServiceFaultException ex) {
+            checkUserAuthenticationError(ex, client.getConfig().getEndpoint().getEndpointUrl());
+        }
         catch (UaException e) {
-            if (e instanceof UaServiceFaultException) {
-                checkUserAuthenticationError((UaServiceFaultException) e, client.getConfig().getEndpoint().getEndpointUrl());
-            }
-            else if (e.getCause() instanceof UaServiceFaultException) {
-                checkUserAuthenticationError((UaServiceFaultException) e.getCause(), client.getConfig().getEndpoint().getEndpointUrl());
+            if (e.getCause() instanceof UaServiceFaultException uaServiceFaultException) {
+                checkUserAuthenticationError(uaServiceFaultException, client.getConfig().getEndpoint().getEndpointUrl());
             }
             throw new AssetConnectionException(String.format(
                     "error opening OPC UA connection (host: %s)",
