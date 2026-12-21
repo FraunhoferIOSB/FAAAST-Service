@@ -455,11 +455,11 @@ public class OpcUaHelper {
         try {
             client.connect();
         }
+        catch (UaServiceFaultException ex) {
+            checkUserAuthenticationError(ex, client.getConfig().getEndpoint().getEndpointUrl());
+        }
         catch (UaException e) {
-            if (e instanceof UaServiceFaultException uaServiceFaultException) {
-                checkUserAuthenticationError(uaServiceFaultException, client.getConfig().getEndpoint().getEndpointUrl());
-            }
-            else if (e.getCause() instanceof UaServiceFaultException uaServiceFaultException) {
+            if (e.getCause() instanceof UaServiceFaultException uaServiceFaultException) {
                 checkUserAuthenticationError(uaServiceFaultException, client.getConfig().getEndpoint().getEndpointUrl());
             }
             throw new AssetConnectionException(String.format(
