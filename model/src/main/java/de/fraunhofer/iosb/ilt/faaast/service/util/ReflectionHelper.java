@@ -66,7 +66,7 @@ public class ReflectionHelper {
                     }
                 })
                 .filter(c -> c != null)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     static {
